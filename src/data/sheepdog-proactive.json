@@ -1,0 +1,20 @@
+[
+  {
+    "id": "read",
+    "number": "01",
+    "title": "It reads your searches",
+    "body": "Every fortnight it looks at what people searched Google for, and where your site showed up too far down to get the click."
+  },
+  {
+    "id": "suggest",
+    "number": "02",
+    "title": "It suggests ideas",
+    "body": "Up to three land in your chat: a new article, or an edit to a page you already have, each with the searches and numbers behind it."
+  },
+  {
+    "id": "pick",
+    "number": "03",
+    "title": "You pick one",
+    "body": "Press Draft and it builds an outline on a private copy of your site. You add what only you know. Nothing goes live until you press publish."
+  }
+]

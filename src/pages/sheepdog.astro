@@ -13,11 +13,13 @@ import AccordionItem from "@/components/Interactive/AccordionItem.astro";
 import { SITE_URL } from "@/consts.ts";
 import sheepData from "../data/sheep.json";
 import stepsData from "../data/sheepdog-steps.json";
+import proactiveData from "../data/sheepdog-proactive.json";
 import faqsData from "../data/sheepdog-faqs.json";
 import benefitsData from "../data/sheepdog-benefits.json";
 
 const sheep = sheepData;
 const steps = stepsData;
+const proactive = proactiveData;
 const faqs = faqsData;
 const benefits = benefitsData;
 
@@ -193,6 +195,29 @@ const faqSchema = {
         ))
       }
     </Grid>
+  </Section>
+
+  {/* Proactive: it suggests the next article or edit */}
+  <Section>
+    <div class="section-split sd-band-head reveal-block">
+      <h2>It tells you what to write next</h2>
+      <p class="sd-band-lede">
+        Sheepdog doesn't wait to be asked. Every fortnight it checks what people
+        are searching Google for, then suggests new articles or edits to pages
+        you already have, with the searches behind each idea.
+      </p>
+    </div>
+    <ol class="sd-timeline sd-timeline--three reveal-group">
+      {
+        proactive.map((item) => (
+          <li>
+            <span class="sd-timeline__number">{item.number}</span>
+            <h3 class="sd-timeline__title">{item.title}</h3>
+            <span class="sd-timeline__body">{item.body}</span>
+          </li>
+        ))
+      }
+    </ol>
   </Section>
 
   {/* FAQ */}
@@ -371,6 +396,9 @@ const faqSchema = {
       padding: 0;
       list-style: none;
       border-top: calc(var(--rule-thin) * 2) solid var(--rule-strong);
+    }
+    .sd-timeline--three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .sd-timeline li {
       position: relative;

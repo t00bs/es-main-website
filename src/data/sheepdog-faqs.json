@@ -5,6 +5,11 @@
     "answer": "Yes, as long as it can't publish on its own. Sheepdog makes every change on a private copy of your site and tests it before the preview reaches you. Nothing goes live until one of your publishers presses publish."
   },
   {
+    "id": "suggests",
+    "question": "Does Sheepdog suggest changes on its own?",
+    "answer": "Yes. Every fortnight it checks your Google search data and suggests up to three new articles or edits to pages you already have, with the searches behind each one. It only drafts an idea when someone on your team picks it, and nothing goes live until one of your publishers presses publish."
+  },
+  {
     "id": "who-publishes",
     "question": "Who decides what goes live?",
     "answer": "The people you name as publishers when we set Sheepdog up. They see the preview and screenshots, and they press publish. Nobody else can, and that includes Sheepdog."
