@@ -18,5 +18,10 @@
     "id": "undo",
     "question": "What if something goes wrong?",
     "answer": "Every published change has an Undo button in the Slack thread for seven days. Pressing it puts the previous version back."
+  },
+  {
+    "id": "who",
+    "question": "Who can use Sheepdog?",
+    "answer": "Electric Sheep clients. Sheepdog only runs on sites we build or look after, because it needs to know your business before it starts. To find out more, email toby@electricsheep.design."
   }
 ]

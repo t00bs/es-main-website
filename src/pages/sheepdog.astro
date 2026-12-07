@@ -13,13 +13,11 @@ import AccordionItem from "@/components/Interactive/AccordionItem.astro";
 import { SITE_URL } from "@/consts.ts";
 import sheepData from "../data/sheep.json";
 import stepsData from "../data/sheepdog-steps.json";
-import plansData from "../data/sheepdog-plans.json";
 import faqsData from "../data/sheepdog-faqs.json";
 import benefitsData from "../data/sheepdog-benefits.json";
 
 const sheep = sheepData;
 const steps = stepsData;
-const plans = plansData;
 const faqs = faqsData;
 const benefits = benefitsData;
 
@@ -28,11 +26,30 @@ const heroChecks = [
   "No CMS logins",
   "Previews in minutes",
   "Nothing goes live until you publish",
-  "From £195 a month",
+  "Exclusive to Electric Sheep clients",
 ];
 
-// Service + Offer markup, so answer engines read the prices as data. Built
-// from the plans JSON, so it follows the visual editor.
+// What Sheepdog knows before it touches a page.
+const knows = [
+  {
+    title: "Your business",
+    body: "What you do, who it's for, and the names, places and details your pages need to get right.",
+  },
+  {
+    title: "Your objectives",
+    body: "What the website is there to do, so a news post points people at the thing you want them to book or buy.",
+  },
+  {
+    title: "How you write",
+    body: "Your house style, tone and spelling, so the copy reads like your team wrote it.",
+  },
+  {
+    title: "Your SEO strategy",
+    body: "The searches you want to be found for, and which page is meant to win each one.",
+  },
+];
+
+// Service markup. No public prices: Sheepdog is for Electric Sheep clients only.
 const schema = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -44,17 +61,7 @@ const schema = {
   url: `${SITE_URL}/sheepdog/`,
   provider: { "@id": `${SITE_URL}/#organization` },
   areaServed: ["Jersey", "United Kingdom"],
-  offers: plans.map((plan) => ({
-    "@type": "Offer",
-    name: `Sheepdog ${plan.name}`,
-    description: plan.body,
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
-      price: plan.amount,
-      priceCurrency: "GBP",
-      unitText: "MON",
-    },
-  })),
+  audience: { "@type": "BusinessAudience", name: "Electric Sheep clients" },
 };
 
 // FAQPage markup from the same JSON as the accordion.
@@ -71,7 +78,7 @@ const faqSchema = {
 
 <Layout
   title="Sheepdog: website updates from your team chat"
-  description="Ask for website changes in Slack, get a tested preview in minutes and publish when you're ready. Sheepdog by Electric Sheep, from £195 a month."
+  description="Ask for website changes in Slack, get a tested preview in minutes and publish when you're ready. Sheepdog is exclusive to Electric Sheep clients."
 >
   <script
     slot="head"
@@ -164,6 +171,30 @@ const faqSchema = {
     </ol>
   </Section>
 
+  {/* How it differs from a general AI */}
+  <Section theme="light" gap="6">
+    <div class="section-split sd-band-head reveal-block">
+      <h2>How is this different from a normal AI?</h2>
+      <p class="sd-band-lede">
+        A normal AI starts every conversation knowing nothing about you, so you
+        spend longer explaining the job than it would take to do it. Before
+        Sheepdog touches a page, we set it up with your business. A two-line
+        request in Slack is enough, and what comes back already sounds like you.
+      </p>
+    </div>
+    <Grid xsmall={1} small={2} large={4} class="width-full reveal-group">
+      {
+        knows.map((item) => (
+          <div class="sd-benefit">
+            <Mark kind="yes" />
+            <h3 class="sd-benefit__title">{item.title}</h3>
+            <p class="sd-benefit__body">{item.body}</p>
+          </div>
+        ))
+      }
+    </Grid>
+  </Section>
+
   {/* FAQ */}
   <Section containerClass="section-split sd-band-head reveal-block">
     <h2>Questions</h2>
@@ -221,49 +252,16 @@ const faqSchema = {
     </p>
   </Section>
 
-  {/* Pricing */}
+  {/* Who it's for: clients only, no public pricing */}
   <Section>
     <div class="section-split sd-band-head reveal-block">
-      <h2>Pricing</h2>
+      <h2>Exclusive to Electric Sheep clients</h2>
       <p class="sd-band-lede">
-        One flat fee per site, with no hour caps or AI credits. Bigger jobs,
-        like a new page type, are quoted separately.
+        Sheepdog is only available on sites Electric Sheep looks after, because
+        the setup depends on knowing your business properly. To find out more,
+        ask about it below or email{" "}
+        <a href="mailto:toby@electricsheep.design">toby@electricsheep.design</a>.
       </p>
-    </div>
-    <div class="sd-prices reveal-group">
-      {
-        plans.map((item) => (
-          <div class:list={["sd-tier", item.offer && "sd-tier--offer"]}>
-            <div class="sd-tier__head">
-              <h3 class="sd-tier__name">{item.name}</h3>
-              {item.offer && (
-                <PillBadge color="var(--text)" filled>
-                  {item.offer}
-                </PillBadge>
-              )}
-            </div>
-            <span class="sd-tier__price">
-              {item.price}
-              <span class="sd-tier__period"> {item.period}</span>
-            </span>
-            <ul class="sd-tier__features">
-              {item.features.map((feature) => (
-                <li>
-                  <Mark kind="yes" />
-                  {feature}
-                </li>
-              ))}
-            </ul>
-            <span class="sd-tier__allowance">{item.allowance}</span>
-          </div>
-        ))
-      }
-    </div>
-    <div class="sd-price-foot reveal-block">
-      <span>Setup £750 if we built your site, £1,500 if we didn't.</span>
-      <span>Setup is free with a new build on a 12-month term.</span>
-      <span>Per site, plus GST, as of November 2026.</span>
-      <span>Existing clients get Content free for three months.</span>
     </div>
   </Section>
 
@@ -439,105 +437,6 @@ const faqSchema = {
       font-size: var(--text-main);
       line-height: var(--line-height-large);
       color: color-mix(in lab, var(--text) 72%, var(--background));
-    }
-
-    /* Pricing: three cards in one ruled frame. */
-    .sd-prices {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      width: 100%;
-      overflow: hidden;
-      border: var(--rule-thin) solid var(--rule-strong);
-      border-radius: var(--radius-small);
-    }
-    .sd-tier {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-4);
-      padding: var(--card-pad) var(--card-pad) var(--space-6);
-      border-right: var(--rule-thin) solid var(--rule-strong);
-    }
-    .sd-tier:last-child {
-      border-right: 0;
-    }
-    .sd-tier--offer {
-      background-color: color-mix(in lab, var(--text) 6%, var(--background));
-    }
-    .sd-tier__head {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-3);
-      align-items: center;
-      justify-content: space-between;
-      min-height: 2.5rem;
-    }
-    .sd-tier__name {
-      font-family: var(--font-pixel);
-      font-size: var(--h5);
-      letter-spacing: var(--tracking-pixel);
-      color: var(--text);
-    }
-    .sd-tier__price {
-      font-size: var(--display);
-      line-height: var(--line-height-medium);
-      color: var(--text);
-    }
-    .sd-tier__period {
-      font-size: var(--text-main);
-      opacity: 0.7;
-    }
-    .sd-tier__features {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .sd-tier__features li {
-      display: flex;
-      gap: var(--space-3);
-      align-items: flex-start;
-      font-size: var(--text-main);
-      line-height: var(--line-height-large);
-      color: var(--text);
-    }
-    .sd-tier__body {
-      font-size: var(--text-main);
-      line-height: var(--line-height-large);
-      color: var(--text);
-    }
-    .sd-tier__allowance {
-      margin-top: auto;
-      padding-top: var(--space-3);
-      border-top: var(--rule-thin) solid var(--rule-hairline);
-      font-family: var(--font-pixel);
-      font-size: var(--text-small);
-      letter-spacing: var(--tracking-pixel);
-      color: var(--text);
-      opacity: 0.7;
-    }
-    .sd-price-foot {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-2) var(--space-6);
-      width: 100%;
-      font-size: var(--text-main);
-      line-height: var(--line-height-large);
-      color: var(--text);
-      opacity: 0.7;
-    }
-    @media (width < 60rem) {
-      .sd-prices {
-        grid-template-columns: 1fr;
-      }
-      .sd-tier {
-        border-right: 0;
-        border-bottom: var(--rule-thin) solid var(--rule-strong);
-      }
-      .sd-tier:last-child {
-        border-bottom: 0;
-      }
     }
 
     /* A sheep card: render, status pill, then the same pixel label / title /
